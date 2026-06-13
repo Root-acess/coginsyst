@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-signal-blue: #2C6FEB;
+  --color-deep-navy: #0F2057;
+  --color-ice-tint: #EBF1FD;
+  --color-system-black: #0B1220;
+  --color-pulse: #5A91FF;
+  --color-circuit-green: #00C6A2;
+  --color-surface: #F4F6FB;
+  --color-border: #D1D9EF;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Light theme (default) */
+:root {
+  --bg-primary: #F4F6FB;
+  --text-primary: #0F2057;
+  --text-secondary: #4A5B7E;
+  --border-color: #D1D9EF;
+  --card-bg: #FFFFFF;
+  --shadow-color: rgba(15, 32, 87, 0.08);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --bg-primary: linear-gradient(180deg, rgba(0, 7, 39, 0.92) 0%, rgba(2, 6, 23, 0.96) 100%);
+  --text-primary: #EBF1FD;
+  --text-secondary: #9AB0D6;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 1.2s ease-in-out, color 0.8s ease-in-out;
+}
+
+/* Apply dark mode to Tailwind classes */
+[data-theme="dark"] .dark\:bg-deep-navy { background-color: #0F2057 !important; }
+[data-theme="dark"] .dark\:text-white { color: #FFFFFF !important; }
+[data-theme="dark"] .dark\:text-gray-300 { color: #D1D9EF !important; }
+[data-theme="dark"] .dark\:border-white\/10 { border-color: rgba(255,255,255,0.1) !important; }
